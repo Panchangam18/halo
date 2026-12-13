@@ -1,45 +1,45 @@
-# Submission
-
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+# Drawing from photographs in a single continuous line
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-inkling
+- Model: thinkingmachines/Inkling-2-Mini
+- Best-use tracks: modal
+- Team lead: @Panchangam18
+- Branch of the public fork that holds the final code: pending. This pilot is private.
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+The model first writes a continuous pen program from a gridded photograph. For revisions, it sees the route superimposed on that photograph beside the finished ink. Halo trains an attention adapter with offline GRPO. Each group contains candidates for one identical prompt. The deterministic score rewards alignment with salient contours and penalizes crowded strokes across bright, smooth surfaces. Sonnet grades likeness, defining features and craft.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On one Modal B200 the ten-step adapter scored 0.3185 against 0.3720 for base Mini. Keeping each shared draft scored 0.4264. The adapter won four of twelve matched revisions. It produced nine valid edits. Base produced twelve. Scores include all failures as zeros.
+
+| Seed block | Base | Step 10 |
+| --- | ---: | ---: |
+| 12121980 | 0.3902 | 0.3323 |
+| 12122080 | 0.3178 | 0.3836 |
+| 12122180 | 0.4078 | 0.2395 |
 
 ## How to reproduce
 
+Stage the frozen dataset with `python photo_ink/stage.py "$DATASET"` on the Halo image. The equivalent local-volume invocation is in the manifest.
+
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/training/grpo/offline.py photo_ink/mini.yaml
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Follow [the serving instructions](../human-docs/photo-ink.md) to load both arms, then run `python photo_ink/paired.py --model base --model step10`. The keyless comparison uses the same temperature, seed blocks, image prompts and token cap for both models.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+[Continuous-Line Art](https://github.com/Panchangam18/continuous-line-art), the Penguin pen harness, [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access), torchvision DeepLabV3 masks and [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Tinker provided the samples and Anthropic provided training labels.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+This small object collection tests revision quality given a shared starting draft. It cannot establish general drawing ability or isolate the causal effect of the overlay.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @Panchangam18, 2026-12-05

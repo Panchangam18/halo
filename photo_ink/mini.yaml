@@ -1,0 +1,40 @@
+# Single B200, attention-only LoRA on frozen Inkling-2-Mini. No external calls in training.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+expert_parallel_size: 1
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset:
+  - /tmp/photo-ink/train.parquet
+dataset_num_proc: 1
+generate_eval_examples: false
+eval_strategy: "no"
+remove_unused_columns: false
+max_prompt_length: 8192
+max_completion_length: 4608
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 6
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+loss_type: grpo
+advantage_method: z_norm
+drop_degenerate_groups: true
+kl_beta: 0.0
+learning_rate: 2.5e-5
+lr_scheduler_type: cosine
+warmup_steps: 1
+max_steps: 10
+seed: 12121980
+logging_steps: 1
+report_to: none
+output_dir: /tmp/photo-ink/output
+save_steps: 10
+save_only_model: true
+save_total_limit: 1

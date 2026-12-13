@@ -1,0 +1,130 @@
+[
+  {
+    "key": "met_006",
+    "split": "train",
+    "object_id": "284",
+    "title": "Figure of a Baby in a Cradle Holding a Kitten",
+    "rgb": "e8c81940222d767fdf7eafbc74eeb26127b70469bae0dc9335ecf607ad44d565",
+    "mask": "c68d355b78d62231dc61dce0d400d6200d1a6e5d0e9bc0eee5d3e789079cabe0"
+  },
+  {
+    "key": "met_007",
+    "split": "train",
+    "object_id": "435",
+    "title": "Bear figure and spill holder",
+    "rgb": "9fd01aabd5cb821ab4db092c46ba79a4b15453a26fbf188460d80f6d12d038d9",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_008",
+    "split": "train",
+    "object_id": "465",
+    "title": "Figure of Benjamin Franklin",
+    "rgb": "a3f82b5f72752aa7ec3cd63b9a769802a3fb7484d55a9459118fdc90049728b5",
+    "mask": "cc3008a6c337702ea60d9b2c00715976bc72293d9aea5fbad6ab195fd7f45c5b"
+  },
+  {
+    "key": "met_029",
+    "split": "train",
+    "object_id": "521",
+    "title": "Figure of a Bird",
+    "rgb": "c640db1f80212a4ee0e3d5142a30830146019e99a616a61ef5836b1c9e68909d",
+    "mask": "8cd871fdde207b0f88bcdc50e2b55a4fd06a40b16fbf0101714a4180f38cd82c"
+  },
+  {
+    "key": "met_033",
+    "split": "train",
+    "object_id": "825",
+    "title": "Vase",
+    "rgb": "011ac83e7b535095a0e73e745dcf5fbaee2014d0dd7f6d627d7a4f9351769919",
+    "mask": "d47283f02bff7db3fff71bfe8bec64fa62b70eb49832eedce64ec4e0cb24b2fc"
+  },
+  {
+    "key": "met_037",
+    "split": "train",
+    "object_id": "1029",
+    "title": "The Bryant Vase",
+    "rgb": "f457ab4d88d32a5df09a19e2c1946922cf587dc91b0d62b5b2614a82a8cf0fcc",
+    "mask": "3ceeea4844a5b620e61a15908a32bdf531762a88c135e4fa25fdb0bd03c455fe"
+  },
+  {
+    "key": "met_043",
+    "split": "train",
+    "object_id": "1497",
+    "title": "Celery Vase",
+    "rgb": "4e9fa60f257488cee38f55f98230943e650f9b5381b433bd4236b82ab3e0f0e4",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_063",
+    "split": "train",
+    "object_id": "1524",
+    "title": "Century Vase",
+    "rgb": "a4ca7250eebb354fcc076b5ef3ec08f846185fd533e2c1777106f865608c320f",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_069",
+    "split": "train",
+    "object_id": "2555",
+    "title": "Covered Vase",
+    "rgb": "f221eada993f254adfe7aada30383db481b2c792fc57bbe61720b379c59c4f15",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_071",
+    "split": "train",
+    "object_id": "2557",
+    "title": "Covered Vase",
+    "rgb": "1bd2b93c7c3df4b579d69e0ff0b47808f48283199fa6886ef009e650bf1f4193",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_090",
+    "split": "train",
+    "object_id": "3585",
+    "title": "Female Figure",
+    "rgb": "1c5dbd0da1797c5e6ed87143f2c3d647f5497acbf111586386f8920ad222bf3d",
+    "mask": "eaac4b4bbd0f2c1d576cb80fa27fcc3c7bda633b311197b807376242543ee33b"
+  },
+  {
+    "key": "met_094",
+    "split": "train",
+    "object_id": "3599",
+    "title": "Figure Group",
+    "rgb": "65f89e109bddbec5a88536da5dc17911f845abbeffc82e2adb06476505c457e9",
+    "mask": "aba562e4e87855ce2ecdab328868789f9bc0ce2e45e56f0cd1d86d383f937fda"
+  },
+  {
+    "key": "met_003",
+    "split": "test",
+    "object_id": "126",
+    "title": "Figure of an Apple",
+    "rgb": "83c03255fb947db480ed2069b46e41eac0a536aee138daa6a2b2db09eb668bdd",
+    "mask": "71cbef92237caaf9cd54eb544be0eba408ca7ef30f625715fcffbcf549430a37"
+  },
+  {
+    "key": "met_031",
+    "split": "test",
+    "object_id": "565",
+    "title": "Boot with Spur",
+    "rgb": "dc258447c424fe1058e36138e8f2bc67d0b6fd8257bddbc342a2e19a2a11bd1b",
+    "mask": "de19f384a71d9aa54fc62b25a53d194b2b4495ecb33accd2a0c5f7c07991372b"
+  },
+  {
+    "key": "met_064",
+    "split": "test",
+    "object_id": "1531",
+    "title": "Century Vase",
+    "rgb": "4e3958fc6a234b7a8d1131bbe1b5b5320a49337e62c3685d74f9206742922f3d",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  },
+  {
+    "key": "met_085",
+    "split": "test",
+    "object_id": "3349",
+    "title": "Figural spill vase",
+    "rgb": "4c2419e93ff8181d46e40575897dc3471359834012be75f8bad0325e8bbadb21",
+    "mask": "b8f4403d1454431e1c2ba6fa326dec7db462984b5c557acd8095863dac24b7c8"
+  }
+]
