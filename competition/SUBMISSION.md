@@ -12,15 +12,17 @@
 
 The model first writes a continuous pen program from a gridded photograph. For revisions, it sees the route superimposed on that photograph beside the finished ink. Halo trains an attention adapter with offline GRPO. Each group contains candidates for one identical prompt. The deterministic score rewards alignment with salient contours and penalizes crowded strokes across bright, smooth surfaces. Sonnet grades likeness, defining features and craft.
 
+The 30 updates start from base Mini. Each of the 12 revision groups includes an explicit KEEP_DRAWING completion with the original draft's exact score. Across both turns there are 72 scored responses in 24 groups. The mix is 70% deterministic and 30% Sonnet 5.5. No new judge calls were needed to add keeps.
+
 ## Result
 
-On one Modal B200 the ten-step adapter scored 0.3185 against 0.3720 for base Mini. Keeping each shared draft scored 0.4264. The adapter won four of twelve matched revisions. It produced nine valid edits. Base produced twelve. Scores include all failures as zeros.
+The 30-step adapter scored 0.2955 against 0.3794 for base Mini. Keeping every draft scored 0.4264. The adapter won 5 of 12 matched comparisons, tied 0 and lost 7. It returned 9 valid replacement programs, 0 explicit keeps and 3 failed revisions. Base returned 12 valid responses. Invalid responses count as zero.
 
-| Seed block | Base | Step 10 |
+| Seed block | Base | Step 30 |
 | --- | ---: | ---: |
-| 12121980 | 0.3902 | 0.3323 |
-| 12122080 | 0.3178 | 0.3836 |
-| 12122180 | 0.4078 | 0.2395 |
+| 12121980 | 0.3751 | 0.3190 |
+| 12122080 | 0.3782 | 0.1844 |
+| 12122180 | 0.3850 | 0.3831 |
 
 ## How to reproduce
 
@@ -30,7 +32,7 @@ Stage the frozen dataset with `python photo_ink/stage.py "$DATASET"` on the Halo
 python scripts/training/grpo/offline.py photo_ink/mini.yaml
 ```
 
-Follow [the serving instructions](../human-docs/photo-ink.md) to load both arms, then run `python photo_ink/paired.py --model base --model step10`. The keyless comparison uses the same temperature, seed blocks, image prompts and token cap for both models.
+Follow [the serving instructions](../human-docs/photo-ink.md) to load both arms, then run `python photo_ink/paired.py --model base --model step30`. The keyless comparison uses the same temperature, seed blocks, image prompts and token cap for both models.
 
 ## What it builds on
 
@@ -38,7 +40,7 @@ Follow [the serving instructions](../human-docs/photo-ink.md) to load both arms,
 
 ## Limits
 
-This small object collection tests revision quality given a shared starting draft. It cannot establish general drawing ability or isolate the causal effect of the overlay.
+This small object collection tests revision quality given a shared starting draft. It cannot establish general drawing ability or isolate the effects of the overlay, more steps or adding the keep option. The smooth pen renderer was introduced after grading. Pressure affects new renders, while the evaluation scores the original centerlines.
 
 ## Acknowledgment
 

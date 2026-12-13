@@ -68,8 +68,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", action="append", required=True)
     parser.add_argument("--seed", type=int, action="append", help="Defaults to all three pilot seeds")
-    parser.add_argument("--data", default="/tmp/photo-ink/eval.parquet")
-    parser.add_argument("--output", type=Path, default=Path("/tmp/photo-ink/paired.jsonl"))
+    parser.add_argument("--data", default="/tmp/photo-ink-keep/eval.parquet")
+    parser.add_argument("--output", type=Path, default=Path("/tmp/photo-ink-keep/paired.jsonl"))
     args = parser.parse_args()
     data = Dataset.from_parquet(args.data)
     selected = args.seed or SEEDS

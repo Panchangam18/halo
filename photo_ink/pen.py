@@ -19,8 +19,9 @@ def execute(text):
     )
 
 
-def render(ex):
-    return dsl.render_png(ex.pen, size=512, supersample=2)
+def render(ex, *, recorded=False):
+    renderer = dsl.render_recorded_png if recorded else dsl.render_png
+    return renderer(ex.pen, size=512, supersample=2)
 
 
 def final(first, text):

@@ -15,9 +15,16 @@ from PIL import Image
 __all__ = ["execute", "final", "unfence_label", "render"]
 from drawing import PHOTO_GRID_MAJOR, PHOTO_GRID_MINOR, _draw_border_ticks, _draw_grid, _draw_route
 
-OUT = Path(os.environ.get("INK_RUN", "/tmp/photo-ink"))
+OUT = Path(os.environ.get("INK_RUN", "/tmp/photo-ink-keep"))
 MODEL = "thinkingmachines/Inkling-2-Mini:peft:65536:free"
 SONNET = "claude-sonnet-5-5"
+LIMIT = 4096
+
+
+def sample_hash(messages, seed):
+    return hashlib.sha256(json.dumps([MODEL, messages, seed, LIMIT], sort_keys=True).encode()).hexdigest()
+
+
 META = {r["key"]: r for r in json.loads(Path(__file__).with_name("sources.json").read_text())}
 KEYS = [k for k, r in META.items() if r["split"] == "train"]
 TEST = [k for k, r in META.items() if r["split"] == "test"]
@@ -32,9 +39,9 @@ def target(key):
     return Image.open(photo).convert("RGB"), cv2.imread(str(mask), 0)
 
 
-def check_ex(ex):
+def check_ex(ex, *, recorded=False):
     if ex.ok:
-        ink = np.array(render(ex))[:, :, 0]
+        ink = np.array(render(ex, recorded=recorded))[:, :, 0]
 
         if cv2.connectedComponents((ink < 220).astype("uint8"), connectivity=8)[0] != 2:
             ex.ok = False
@@ -45,6 +52,11 @@ def check_ex(ex):
 SYSTEM = """Draw from the reference in a single flowing black line. Use Python on a square 512 by 512 canvas, origin top left, y increases down. Match the exact placement and pose. Ignore background, shading and fine texture. Connect the outline to the few internal shapes that identify this particular subject. Use graceful, economical curves. Avoid tangles, text and long straight connectors.
 Only pen and math are available. No imports. Call pen.start(x,y,w=1.0) once. Every command continues the same path. Use pen.curve_to([(x,y),...],w=None,corner=False), pen.cubic_to((x1,y1),(x2,y2),(x,y),w=None), pen.quad_to((x1,y1),(x,y),w=None), pen.line_to(x,y,w=None), pen.loop_to(cx,cy,r,w=None,clockwise=True,turns=1.0), or pen.weight(w). Width ranges from 0.45 to 2.2. Keep the whole line on canvas.
 Preserve bright open areas. Leave highlights and smooth pale surfaces free of scribbles. Start directly with pen.start, no imports or setup. Example of the syntax only: pen.start(82,100); pen.curve_to([(90,122),(140,170)]); pen.cubic_to((155,171),(177,153),(182,145)). Return a complete short script in a single fenced ```python block."""
+PRESSURE = (
+    "Treat w as pen pressure. Ease into firmer outlines and lighten fine details. "
+    "A line or curve glides toward its final w, and leaving w out maintains pressure. "
+    "Use subtle changes across whole curves."
+)
 ASK = "Draw the main subject in this photo. Match its proportions and distinctive features. The grid is spaced every 64 units with half steps."
 VIEW = (0.0, 512.0, 0.0, 512.0)
 
@@ -66,9 +78,10 @@ def sheet(photo, points, ink, overlay):
     return sheet
 
 
-def prompt(photo, draft_text=None, draft=None, overlay=True):
+def prompt(photo, draft_text=None, draft=None, overlay=True, *, recorded=False):
     # Images and text are held separately so both renderer adapters see the same pixels.
-    history = [("system", SYSTEM, None), ("user", ASK, grid(photo))]
+    system = SYSTEM if recorded else SYSTEM + "\n" + PRESSURE
+    history = [("system", system, None), ("user", ASK, grid(photo))]
     if draft_text is not None:
         history.append(("assistant", draft_text, None))
         if not draft.ok:
@@ -87,7 +100,7 @@ def prompt(photo, draft_text=None, draft=None, overlay=True):
                 "Compare to the original photo. Briefly critique the largest mismatch of outline, pose or interior landmarks. "
                 "Replace your complete script in one fenced python block to improve it, or answer KEEP_DRAWING if already accurate and elegant."
             )
-            history.append(("user", note, sheet(photo, draft.pen._points, render(draft), overlay)))
+            history.append(("user", note, sheet(photo, draft.pen._points, render(draft, recorded=recorded), overlay)))
     return history
 
 
@@ -120,10 +133,10 @@ def group(history, completions, rewards):
     }
 
 
-def first_valid(samples):
+def first_valid(samples, *, recorded=False):
     for j, s in sorted(enumerate(samples), key=lambda item: unfence_label(item[1]["text"]) != item[1]["text"]):
         if s["clean"]:
-            ex = check_ex(execute(s["text"]))
+            ex = check_ex(execute(s["text"]), recorded=recorded)
             if ex.ok:
                 return j, ex
     return None, None

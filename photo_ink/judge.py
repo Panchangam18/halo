@@ -35,7 +35,7 @@ def db():
     return con
 
 
-def ask(images):
+def ask(images, *, cached_only=False):
     text = SINGLE
     assert len(images) == 2 and all(max(im.size) <= 448 for im in images) and len(text.encode()) < 1100
     content = [
@@ -58,6 +58,12 @@ def ask(images):
     }
     body = json.dumps(data).encode()
     digest = hashlib.sha256(body).hexdigest()
+    if cached_only:
+        with db() as c:
+            answer = c.execute("SELECT answer FROM calls WHERE digest=? AND answer IS NOT NULL", (digest,)).fetchone()
+        if answer is None:
+            raise ValueError(f"Missing cached grade for {digest}")
+        return json.loads(answer[0])
     headers = {
         "x-api-key": os.environ["ANTHROPIC_API_KEY"],
         "anthropic-version": ANTHROPIC_VERSION,

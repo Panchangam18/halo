@@ -10,7 +10,7 @@ lora_alpha: 32
 lora_dropout: 0.0
 lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
 dataset:
-  - /tmp/photo-ink/train.parquet
+  - /tmp/photo-ink-keep/train.parquet
 dataset_num_proc: 1
 generate_eval_examples: false
 eval_strategy: "no"
@@ -30,11 +30,11 @@ kl_beta: 0.0
 learning_rate: 2.5e-5
 lr_scheduler_type: cosine
 warmup_steps: 1
-max_steps: 10
+max_steps: 30
 seed: 12121980
 logging_steps: 1
 report_to: none
-output_dir: /tmp/photo-ink/output
-save_steps: 10
+output_dir: /tmp/photo-ink-keep/output
+save_steps: 30
 save_only_model: true
 save_total_limit: 1

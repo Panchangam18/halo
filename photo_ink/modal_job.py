@@ -1,5 +1,6 @@
 """Bounded, single-GPU Halo launch on Modal. Mount code, data and weights separately."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -13,7 +14,7 @@ import modal
 log_line = partial(print, flush=True)
 
 ROOT = Path(__file__).resolve().parents[1]
-app = modal.App("halo-photo-mini-10")
+app = modal.App("halo-photo-mini-30-keep")
 weights = modal.Volume.from_name("halo-line-art-weights")
 runs = modal.Volume.from_name("halo-line-art-runs")
 image = (
@@ -23,7 +24,7 @@ image = (
         {
             "PYTHONPATH": "/workspace",
             "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
-            "HF_HOME": "/tmp/photo-ink/hf",
+            "HF_HOME": "/tmp/photo-ink-keep/hf",
             "HF_HUB_OFFLINE": "1",
             "WANDB_MODE": "disabled",
             "CUDA_DEVICE_MAX_CONNECTIONS": "1",
@@ -80,7 +81,7 @@ def train(parquet: bytes, run: str):
     plan = Path("photo_ink/mini.yaml").read_text()
     if Path(snapshot, ".line-art-revision").read_text().strip() != "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9":
         raise RuntimeError("Wrong snapshot")
-    tmp = Path("/tmp/photo-ink")
+    tmp = Path("/tmp/photo-ink-keep")
     tmp.mkdir(exist_ok=True)
     (tmp / "train.parquet").write_bytes(parquet)
     dest = Path("/mnt/runs") / run
@@ -105,7 +106,7 @@ def train(parquet: bytes, run: str):
         subprocess.run(cmd, check=True, timeout=840)
         states = list(dest.glob("output/**/trainer_state.json"))
         adapters = list(dest.glob("output/**/adapter_model.safetensors"))
-        if not adapters or not any(json.loads(p.read_text())["global_step"] == 10 for p in states):
+        if not adapters or not any(json.loads(p.read_text())["global_step"] == 30 for p in states):
             raise RuntimeError("Check export and trainer state")
         summary = {"run": run, "seconds": time.monotonic() - started, "adapters": [str(a) for a in adapters]}
         (dest / "done.json").write_text(json.dumps(summary))
@@ -119,11 +120,14 @@ def main(launch: bool = False):
     if not launch:
         check.remote()
         return
-    folder = Path(os.environ.get("INK_RUN", "/tmp/photo-ink"))
+    folder = Path(os.environ.get("INK_RUN", "/tmp/photo-ink-keep"))
     rows = json.loads((folder / "preflight.json").read_text())
-    if len(rows) != 59:
+    parquet = (folder / "train.parquet").read_bytes()
+    if hashlib.sha256(parquet).hexdigest() != "3d65546c2e04c4a2e7227c22dbd9a75cdf36f4673e3c3e10b164cb21d2b29967":
+        raise RuntimeError("Expected the frozen 30-step keep dataset")
+    if len(rows) != 72:
         raise RuntimeError("Run validate.py on the frozen pilot")
-    run = f"photo-ink-10-{int(time.time())}"
+    run = f"photo-ink-30-keep-{int(time.time())}"
     log_line("Volume path", run, flush=True)
     (folder / "run-id").write_text(run)
-    log_line(train.remote((folder / "train.parquet").read_bytes(), run))
+    log_line(train.remote(parquet, run))

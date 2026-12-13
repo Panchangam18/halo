@@ -1,20 +1,18 @@
 """Collect groups from a frozen sampler. All training happens separately in Halo."""
 
 import asyncio
-import hashlib
 import json
 import os
 from functools import partial
 
 import tinker
-from protocol import KEYS, MODEL, OUT, as_messages, first_valid, prompt, target
+from protocol import KEYS, LIMIT, MODEL, OUT, as_messages, first_valid, prompt, sample_hash, target
 from tinker import types
 from tinker_cookbook import model_info, renderers
 from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 log_line = partial(print, flush=True)
 
-LIMIT = 4096
 SEED = 12121980
 N = 3
 
@@ -32,7 +30,7 @@ async def generate(sampler, renderer, directory, history, seed):
     prefix = renderer.build_generation_prompt(messages, effort=0.1)
     assert sum(isinstance(c, types.ImageChunk) for c in prefix.chunks) == len(images)
     assert prefix.length + LIMIT < 65536
-    fp = hashlib.sha256(json.dumps([MODEL, messages, seed, LIMIT], sort_keys=True).encode()).hexdigest()
+    fp = sample_hash(messages, seed)
     file = directory / "sample.json"
     if file.exists():
         data = json.loads(file.read_text())

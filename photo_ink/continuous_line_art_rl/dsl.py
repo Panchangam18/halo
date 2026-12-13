@@ -24,6 +24,7 @@ except ImportError:
 import numpy as np
 from PIL import Image
 
+from continuous_line_art_rl import pressure
 from continuous_line_art_rl._pen_core import (
     CANVAS_SIZE,
     MAX_COMMANDS,
@@ -187,13 +188,17 @@ def _pen_arrays(pen: SingleLinePen) -> tuple[np.ndarray, np.ndarray]:
 # ---------------------------------------------------------------------------
 
 
-def render_png(
+def render_png(pen: SingleLinePen, size: int = 512, supersample: int = 2, base_px: float = 3.2) -> Image.Image:
+    return pressure.raster(pen, size, supersample, base_px)
+
+
+def render_recorded_png(
     pen: SingleLinePen,
     size: int = 512,
     supersample: int = 2,
     base_px: float = 3.2,
 ) -> Image.Image:
-    """Render the continuous line as crisp supersampled black ink on pure white paper."""
+    """Replay the original OpenCV pixels in the frozen training observations and Sonnet cache."""
     pts, ws = _pen_arrays(pen)
     hi = int(size * supersample)
     canvas = np.full((hi, hi), 255, dtype=np.uint8)
@@ -287,32 +292,8 @@ def render_inspection_sheet(pen: SingleLinePen, panel_size: int = 384) -> Image.
     return Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB), mode="RGB")
 
 
-def render_svg(pen: SingleLinePen, size: int = 512) -> str:
-    """Export an editable SVG preserving the full centerline and variable-width runs."""
-    pts, ws = _pen_arrays(pen)
-    if len(pts) < 2:
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}"></svg>'
-    scale = size / CANVAS_SIZE
-    lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">',
-        '  <rect width="100%" height="100%" fill="#ffffff"/>',
-        '  <g fill="none" stroke="#141418" stroke-linecap="round" stroke-linejoin="round">',
-    ]
-    run_start = 0
-    cur_w = round(float(ws[0]) * 3.0 * scale / 0.25) * 0.25
-    for i in range(1, len(pts)):
-        w_q = round(float(ws[i]) * 3.0 * scale / 0.25) * 0.25
-        is_last = i == len(pts) - 1
-        if w_q != cur_w or is_last:
-            segs = [f"M {pts[run_start, 0] * scale:.2f} {pts[run_start, 1] * scale:.2f}"]
-            for j in range(run_start + 1, i + 1):
-                segs.append(f"L {pts[j, 0] * scale:.2f} {pts[j, 1] * scale:.2f}")
-            lines.append(f'    <path d="{" ".join(segs)}" stroke-width="{max(0.75, cur_w):.2f}"/>')
-            run_start = i
-            cur_w = w_q
-    lines.append("  </g>")
-    lines.append("</svg>")
-    return "\n".join(lines) + "\n"
+def render_svg(pen: SingleLinePen, size: int = 512, base_px: float = 3.2) -> str:
+    return pressure.vector(pen, size, base_px)
 
 
 # ---------------------------------------------------------------------------
