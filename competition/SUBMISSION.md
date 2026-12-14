@@ -7,7 +7,7 @@
 - Best-use tracks: modal, lovable (demo page: https://reference-line-art.lovable.app)
 - Team lead: @Panchangam18
 - Branch of the public fork that holds the final code: `submission` on [Panchangam18/halo](https://github.com/Panchangam18/halo/tree/submission)
-- Writeup: https://huggingface.co/spaces/madpanch/reference-line-art · Adapter: https://huggingface.co/madpanch/reference-line-art · Dataset: https://huggingface.co/datasets/madpanch/reference-line-art
+- Writeup: https://huggingface.co/spaces/madpanch/reference-line-art · Adapter: https://huggingface.co/madpanch/reference-line-art · Dataset: https://huggingface.co/datasets/madpanch/reference-line-art · Post: https://x.com/madpanch/status/2132378717494427787
 
 ## What changed and why
 
