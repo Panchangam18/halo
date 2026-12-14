@@ -1,0 +1,39 @@
+# Model and batch arguments for online.py. Its objective is per-turn GSPO.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+expert_parallel_size: 1
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset:
+  - photo_ink/sources.json
+dataset_num_proc: 1
+generate_eval_examples: false
+eval_strategy: "no"
+remove_unused_columns: false
+max_prompt_length: 8192
+max_completion_length: 768
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+advantage_method: z_norm
+drop_degenerate_groups: true
+kl_beta: 0.0
+learning_rate: 3.0e-5
+lr_scheduler_type: constant
+warmup_steps: 0
+max_steps: 2
+seed: 12121980
+logging_steps: 1
+report_to: none
+output_dir: /tmp/photo-online/output
+save_steps: 2
+save_only_model: true
+save_total_limit: 1

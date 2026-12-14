@@ -16,6 +16,27 @@ def measured(ink):
     return ((255.0 - np.asarray(ink)[:, :, 0]) / 237.0).sum(axis=0)
 
 
+@pytest.mark.parametrize("endpoint", ["(310,260)", "[(310,260)]"])
+@pytest.mark.parametrize("width", ["", ",w=1.7"])
+def test_curve_endpoint_matches_last_waypoint_with_pressure(endpoint, width):
+    start = "```python\npen.start(70,90,w=0.7)\npen.curve_to("
+    expected = execute(start + f"[(120,106),(200,170),(310,260)]{width})\n```")
+    actual = execute(start + f"[(120,106),(200,170)],{endpoint}{width})\n```")
+    assert actual.ok and expected.ok
+    np.testing.assert_array_equal(actual.pen._points, expected.pen._points)
+    np.testing.assert_array_equal(actual.pen._weights, expected.pen._weights)
+
+
+def test_positional_width_and_malformed_endpoints():
+    prefix = "```python\npen.start(50,60)\npen.curve_to([(80,100),(200,220)],"
+    original = execute(prefix + "1.3,True)\n```")
+    named = execute(prefix + "w=1.3,corner=True)\n```")
+    assert original.ok and named.ok
+    np.testing.assert_array_equal(original.pen._weights, named.pen._weights)
+    for args in ["1.3,w=1.5", "[(20,30),(40,50)]", "(600,270)"]:
+        assert not execute(prefix + args + ")\n```").ok
+
+
 def test_pressure_step_softens_across_join_without_moving_path():
     pen = dsl.SingleLinePen().start(30, 256, 0.45).line_to(256, 256).weight(2.2).line_to(480, 256)
     points = list(pen._points)

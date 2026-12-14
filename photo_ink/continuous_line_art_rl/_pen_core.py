@@ -304,12 +304,23 @@ class SingleLinePen:
     def curve_to(
         self,
         pts: Iterable[tuple[float, float]],
-        w: float | None = None,
+        endpoint: tuple[float, float] | list | float | None = None,
         corner: bool = False,
+        *,
+        w: float | None = None,
     ) -> SingleLinePen:
         self._bump_command()
         self._require_started()
         raw = [_validate_point(p, f"pts[{i}]") for i, p in enumerate(pts)]
+        # Accept a final waypoint separately, with pressure still specified by w.
+        # A numeric second argument retains the original positional width API.
+        if isinstance(endpoint, (list, tuple)):
+            point = endpoint[0] if len(endpoint) == 1 else endpoint
+            raw.append(_validate_point(point, "endpoint"))
+        elif endpoint is not None:
+            if w is not None:
+                raise SingleLineViolation("Specify width once with w=...")
+            w = endpoint
         if not raw:
             raise SingleLineViolation("curve_to requires at least 1 waypoint")
         if len(raw) > 64:
