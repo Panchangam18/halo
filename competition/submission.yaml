@@ -31,10 +31,10 @@ track: "ft-inkling"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Drawing from photographs in a single continuous line"
+title: "Drawing photographs in one continuous line: online two-turn GSPO on Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Train Mini from base to choose between a revision and retaining its draft. The overlay shows the path on the photograph. Reward salient contours and preserve bright open areas."
+description: "photo_ink/ adds a native Halo/TRL online GRPO trainer (sequence-level ratio, GSPO) for a two-turn pen task: Inkling-2-Mini writes a single-line pen program for a gridded photograph, sees its route overlaid on the photo beside the finished ink, and either keeps the draft (KEEP_DRAWING) or rewrites it. Four fresh attempts per photo per update, rewarded 70% by a deterministic contour score against archived edge targets and 30% by a Sonnet likeness/details/craft grade; a LoRA adapter on the text attention is trained from base Mini for 40 updates over ten Met Open Access photographs with up to 6,144 tokens per turn, then compared with base Mini on four held-out photographs by a keyless deterministic eval."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "b9da225f323f6deb8153d9db6b7fc401abca8b73"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python scripts/training/grpo/offline.py photo_ink/mini.yaml"
-  config: "photo_ink/mini.yaml"
+  command: "hf download {{HF_DATASET_ID}} --repo-type dataset --local-dir /tmp/ink-review/dataset && PHOTO_REPLAY=/tmp/ink-review/dataset/trace PYTHONPATH=\"$PWD\" python photo_ink/native.py /tmp/ink-review/dataset/native.yaml --max_steps=1 --save_total_limit=1 --output_dir=/tmp/ink-replay"
+  config: "photo_ink/native_6144.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"
-  minutes: 2.865378268033333
+  minutes: {{RUN_MINUTES}}
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,18 +69,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "Mean visual fidelity of a generated revision on a fixed draft"
-  unit: "score in [0, 1]"
-  baseline: 0.37944309761505207
-  value: 0.29549607283027546
+  metric: "Mean deterministic contour score of the final drawing after one draft and one revision turn on four held-out photographs"
+  unit: "score in [0, 1], higher is better; invalid, fallback or token-limited episodes score 0"
+  baseline: {{BASELINE_MEAN}}
+  value: {{STEP40_MEAN}}
   repeats: 3
   seed: 12121980
-  conditions: "Four held-out objects with identical frozen Mini drafts per arm. vLLM 0.34.0rc1.dev1133 with both policies loaded. Three seed blocks plus subject index, temperature 1, minimal reasoning, max 4096 output tokens. Invalid edits count as zero."
+  conditions: "Base Mini (revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9) vs the step-40 LoRA adapter, each sampling a fresh draft and a revision on the same four held-out Met photographs (met_003, met_031, met_064, met_085; none in training), seed blocks 12121980, 12122080 and 12122180, temperature 1, top_p 1, up to 6,144 tokens per turn, the recipe in photo_ink/native_6144.yaml. HF generate in the Halo blackwell-1.3.1 image on one Modal B200, both arms on the same GPU per seed. No judge, API key or serving stack at evaluation. Invalid, fallback or truncated episodes score 0. Means over 12 episodes per arm."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{"label": "seed 12121980", "baseline": 0.3750725745885937, "value": 0.3189975965364138}, {"label": "seed 12122080", "baseline": 0.3782184751122424, "value": 0.18437682512300094}, {"label": "seed 12122180", "baseline": 0.3850382431443201, "value": 0.38311379683141156}]
+  points: [{"label": "seed 12121980", "baseline": {{BASE_12121980}}, "value": {{STEP40_12121980}}}, {"label": "seed 12122080", "baseline": {{BASE_12122080}}, "value": {{STEP40_12122080}}}, {"label": "seed 12122180", "baseline": {{BASE_12122180}}, "value": {{STEP40_12122180}}}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -103,16 +103,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "{{HF_MODEL_URL}}"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "photo_ink/mini.yaml"
-  command: "python -u scripts/training/grpo/offline.py photo_ink/mini.yaml --model_name_or_path=/mnt/weights/inkling-mini-fcd43a42 --output_dir=/mnt/runs/photo-ink-30-keep-1797136197/output"
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  recipe: "photo_ink/native_6144.yaml"
+  command: "INK_RUN=\"$PWD/ink-photos\" PYTHONPATH=\"$PWD\" modal run --detach photo_ink/online_modal.py --launch --native --original --steps 50 --eval-file \"$DATA/eval.parquet\""
+  dataset: "{{HF_DATASET_URL}}"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "photo_ink/build.py"
-  generated_with: ["Tinker: thinkingmachines/Inkling-2-Mini:peft:65536:free", "Anthropic: claude-sonnet-5-5", "torchvision: DeepLabV3_ResNet50_Weights.DEFAULT"]
-  eval_command: "python photo_ink/paired.py --model \"$MODEL\" --seed \"$SEED\" --output \"/tmp/photo-ink-keep/$MODEL-$SEED.jsonl\""
-  eval_data: "eval.parquet in the staged photo dataset, under /tmp/photo-ink-keep"
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  generated_with: ["Halo online sampling: thinkingmachines/Inkling-2-Mini (the policy itself, revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)", "Anthropic: claude-sonnet-5-5 (30% of the training reward only)", "torchvision: DeepLabV3_ResNet50_Weights.DEFAULT (foreground masks)"]
+  eval_command: "for SEED in 12121980 12122080 12122180; do PYTHONPATH=\"$PWD\" python photo_ink/online_eval.py --recipe photo_ink/native_6144.yaml --data \"$DATA/eval.parquet\" --model \"$MODEL\" --seed \"$SEED\" --output \"/tmp/photo-ink-eval/$(basename \"$MODEL\")-$SEED.json\"; done"
+  eval_data: "eval.parquet (sha256 d89a312385300fa1b27005c486ea8cf40ae7523dd2333d0b6d454e2d1f0e23bd) in {{HF_DATASET_URL}}: the four held-out gridded photographs and their archived edge targets"
+  post: "{{X_POST_URL}}"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "On Modal, one B200 trained the adapter in 171.92 seconds with cached weights and a separate B200 served both policies together in 295.16 seconds including startup. An earlier evaluation startup timed out after 404.77 seconds before sampling. Training used Halo Blackwell 1.3.1. Export and evaluation used the Blackwell 1.3.0 environment and the Inkling vLLM image."
+  used: "Everything GPU-side ran on Modal, one B200 per container, in the public halo:blackwell-1.3.1 image plus opencv-python-headless. Training: one B200 container (photo_ink/online_modal.py train) ran online sampling, rendering, scoring and LoRA updates for its full 78,000 s window, about 21.7 B200-hours, at a mean of about 1,920 s per update (39 logged updates, 1,128 to 2,808 s); the window stopped it after update 40 of a planned 50. Evaluation: the keyless evaluate_pair worker ran base Mini and the step-40 adapter on the same B200 per seed, three seeds in parallel containers, about {{EVAL_GPU_HOURS}} B200-hours. Model weights and run outputs lived on two Modal Volumes. Modal cost for this run: {{MODAL_COST_USD}} USD. The Sonnet training judge was called from the training container with a $1 cap ({{SONNET_COST_USD}} USD used). Earlier pilots (2-, 10- and 30-step runs, the 6,144-token probe) also ran on Modal B200s."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,18 +149,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: ["Madhavan Panchangam, Continuous-Line Art and the Penguin Python pen harness, https://github.com/Panchangam18/continuous-line-art", "The Metropolitan Museum of Art, Open Access, https://www.metmuseum.org/about-the-met/policies-and-documents/open-access", "Thinking Machines, Inkling-2-Mini, https://huggingface.co/thinkingmachines/Inkling-2-Mini", "Torchvision, DeepLabV3 ResNet50 foreground masks"]
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["{{TRAJECTORIES_URL}}"]
+builds_on: ["Madhavan Panchangam, Continuous-Line Art and the Penguin Python pen harness, https://github.com/Panchangam18/continuous-line-art", "The Metropolitan Museum of Art, Open Access images, https://www.metmuseum.org/about-the-met/policies-and-documents/open-access", "Thinking Machines, Inkling-2-Mini, https://huggingface.co/thinkingmachines/Inkling-2-Mini", "Torchvision, DeepLabV3 ResNet50 foreground masks, https://pytorch.org/vision/stable/models/deeplabv3.html", "Zheng et al., Group Sequence Policy Optimization, https://arxiv.org/abs/2507.18071"]
+writeup: "{{WRITEUP_URL}}"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: [{"name": "Codex", "model": "gpt-6.3-astra"}]
-notes: "Private pilot. Stage data with photo_ink/stage.py. The measured comparison used python photo_ink/paired.py --model base --model step30 with the local Inkling vLLM server described in human-docs/photo-ink.md. The per-model command takes the served alias and seed. No Sonnet calls at evaluation. Runtime is the training job with cached weights."
-limitations: "Four objects with three seeds each. The adapter won 5 of 12 pairs, kept 0 drafts and returned 3 invalid responses. Keeping every draft scored 0.4264. The renderer changed after grading. No pressure benefit was measured. Public links, final review and a fresh public reproduction are pending."
+agents: [{"name": "Codex", "model": "gpt-6.3-astra"}, {"name": "Codex", "model": "gpt-6.2-astra"}, {"name": "Claude Code", "model": "claude-opus-5-5"}]
+notes: "Run photo-native-1797148204, launched with the finetune.command from this branch's photo_ink/ (every runtime file matches the sha256 in the run's preflight). The training window (78,000 s) ended the planned 50-update run after update 40; the submitted adapter is checkpoint-40. The eval is keyless: photo_ink/online_eval.py with HF generate, no judge, no API key and no serving stack, base and adapter on the same GPU and seed. run.command replays one recorded update from the published dataset's trace without a judge or sampling (PHOTO_REPLAY); it recomputes the gradient and optimizer step and does not regenerate online samples. Live training needs Modal, the pinned Mini snapshot on a Modal Volume and an Anthropic key for the 30% Sonnet reward. Earlier pilot: an offline-GRPO 30-step adapter scored 0.2955 against 0.3794 for base on the same four held-out photos and lost 7 of 12 pairs."
+limitations: "Four held-out photographs with three seed blocks each (12 episodes per arm), from a single training run with no repeat; differences of this size can come from sampling noise. Ten training photographs, all Met Open Access objects. The score is a deterministic contour fidelity measure, not human preference, and 30% of the training reward came from a Sonnet grade that the eval does not use. The run stopped at update 40 of 50 because of its compute window. One update per fresh group makes the sequence ratio 1, so the method is effectively length-normalized policy gradient rather than a demonstrated GSPO benefit. The open-response recipe needs OpenCV, which the launcher installs on top of the Halo image. No general-capability regression check was run."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {"model": "thinkingmachines/Inkling-2-Mini", "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "steps": "30", "rank": "16", "train_rows": "72", "train_groups": "24", "overlay_groups": "12", "reference_count": "12", "judge_weight": "0.3", "geometry_weight": "0.7", "unchanged_draft": "0.42636715494035343", "base_valid": "12", "adapter_valid": "9", "paired_wins": "5", "paired_losses": "7", "base_eval_seeds": "[12121980, 12122080, 12122180]", "explicit_keep": "12", "paired_ties": "0", "adapter_keeps": "0"}
+extra: {"model": "thinkingmachines/Inkling-2-Mini", "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9", "run": "photo-native-1797148204", "steps": "40", "planned_steps": "50", "train_window_seconds": "78000", "max_tokens_per_turn": "6144", "attempts_per_update": "4", "training_photos": "10", "held_out_photos": "4", "lora_rank": "16", "lora_alpha": "32", "learning_rate": "3e-5", "geometry_weight": "0.7", "judge_weight": "0.3", "eval_seeds": "12121980, 12122080, 12122180", "base_valid": "{{BASE_VALID}}", "adapter_valid": "{{STEP40_VALID}}", "paired_wins": "{{WINS}}", "paired_losses": "{{LOSSES}}", "paired_ties": "{{TIES}}", "base_mean_draft": "{{BASE_MEAN_DRAFT}}", "adapter_mean_draft": "{{STEP40_MEAN_DRAFT}}", "adapter_keeps": "{{STEP40_KEEPS}}", "eval_sha256": "d89a312385300fa1b27005c486ea8cf40ae7523dd2333d0b6d454e2d1f0e23bd", "pilot_step30_baseline": "0.3794", "pilot_step30_value": "0.2955"}
