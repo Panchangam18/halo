@@ -7,7 +7,7 @@
 - Best-use tracks: modal
 - Team lead: @Panchangam18
 - Branch of the public fork that holds the final code: `submission` on [Panchangam18/halo](https://github.com/Panchangam18/halo/tree/submission)
-- Writeup: {{WRITEUP_URL}} · Adapter: {{HF_MODEL_URL}} · Dataset: {{HF_DATASET_URL}} · Post: {{X_POST_URL}}
+- Writeup: https://huggingface.co/spaces/madpanch/photo-line-art · Adapter: https://huggingface.co/madpanch/inkling-2-mini-photo-line-art · Dataset: https://huggingface.co/datasets/madpanch/photo-line-art-met · Post: {{X_POST_URL}}
 
 ## What changed and why
 
