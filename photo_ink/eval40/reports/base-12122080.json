@@ -1,0 +1,48 @@
+{
+  "model": "base",
+  "seed": 12122080,
+  "mean": 0.3752386142565768,
+  "mean_draft": 0.3480035170164614,
+  "examples": [
+    {
+      "key": "met_003",
+      "draft": "```python\npen.start(92,158)\npen.weight(1.35)\npen.cubic_to((66,176),(54,220),(58,268))\npen.cubic_to((63,346),(108,406),(181,438))\npen.cubic_to((247,462),(326,458),(379,417))\npen.cubic_to((431,375),(441,294),(425,214))\npen.cubic_to((414,160),(369,132),(315,119))\npen.cubic_to((283,124),(238,156),(203,154))\npen.cubic_to((169,151),(145,130),(124,127))\npen.cubic_to((103,132),(91,145),(92,158))\npen.cubic_to((128,176),(210,206),(330,197))\npen.cubic_to((367,192),(397,185),(407,176))\npen.cubic_to((402,225),(397,246),(388,262))\npen.cubic_to((320,276),(180,276),(98,256))\n```",
+      "edit": "Largest mismatch: the outline reads too round/symmetrical and the upper rim/lower band are too geometric; keep the top lobes, central dip and right-side seam flatter and closer to the photo.\n\n```python\npen.start(95,165,w=1.35)\npen.weight(1.35)\npen.cubic_to((124,128),(149,117),(185,124))\npen.cubic_to((224,132),(238,156),(274,153))\npen.cubic_to((313,148),(326,123),(365,132))\npen.cubic_to((404,143),(429,178),(432,235))\npen.cubic_to((432,333),(388,404),(313,438))\npen.cubic_to((224,462),(120,431),(65,360))\npen.cubic_to((45,292),(58,205),(92,169))\npen.cubic_to((143,184),(237,209),(329,202))\npen.cubic_to((371,198),(398,190),(405,174))\npen.cubic_to((405,214),(402,244),(393,266))\npen.cubic_to((328,279),(154,276),(89,256))\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.35930119848034014,
+      "score": 0.3757019166404662
+    },
+    {
+      "key": "met_031",
+      "draft": "```python\npython\npen.start(244,128,w=1.7)\npen.curve_to([(310,122),(380,120),(438,126)])\npen.curve_to([(434,158),(428,190),(438,216)])\npen.curve_to([(418,228),(382,224),(360,226)])\npen.curve_to([(398,250),(410,300),(404,372)])\npen.curve_to([(386,388),(344,394),(322,386)])\npen.curve_to([(316,360),(306,338),(292,332)])\npen.curve_to([(262,366),(190,388),(104,360)])\npen.curve_to([(82,354),(78,338),(98,330)])\npen.curve_to([(150,322),(205,308),(238,260)])\npen.curve_to([(244,226),(238,175),(244,128)],w=1.6)\npen.curve_to([(305,142),(392,142),(430,130)],w=1.2)\npen.curve_to([(382,154),(308,154),(250,138)],w=1.2)\npen.curve_to([(290,224),(350,234),(414,218)],w=1.4)\npen.curve_to([(298,258),(330,285),(386,260)],w=1.2)\npen.curve_to([(255,320),(205,338),(122,340)],w=1.2)\npen.curve_to([(170,372),(245,372),(292,352)],w=1.1)\npen.curve_to([(318,356),(356,362),(398,344)],w=1.1)\n```",
+      "edit": "Largest mismatch: the previous overlay made the cuff/shaft too upright and the heel/ankle too plain; the photo has a wider flared cuff, chunkier heel with a small right-side spur, and a flatter sweeping sole. This version keeps the outline closed and adds the heel connector/spur without extra hatching.\n\n```python\npython\npen.start(256,224,w=1.7)\npen.curve_to([(320,232),(380,232),(428,218)])\npen.curve_to([(432,205),(434,165),(438,130)])\npen.curve_to([(370,122),(300,124),(246,132)])\npen.curve_to([(250,165),(254,200),(252,224)])\npen.curve_to([(248,260),(235,285),(205,305)])\npen.curve_to([(160,322),(110,328),(84,333)])\npen.curve_to([(78,346),(96,356),(126,361)])\npen.curve_to([(190,388),(285,388),(322,379)])\npen.curve_to([(350,392),(388,388),(402,374)])\npen.curve_to([(409,352),(410,330),(410,318)])\npen.curve_to([(420,319),(432,312),(437,323)],w=1.3)\npen.curve_to([(430,333),(416,332),(408,330)],w=1.3)\npen.curve_to([(405,290),(407,260),(404,238)])\npen.curve_to([(412,228),(424,220),(428,218)],w=1.5)\npen.curve_to([(314,236),(372,232),(414,224)],w=1.1)\npen.curve_to([(142,350),(225,368),(312,362)],w=1.1)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.33042322328374957,
+      "score": 0.33429287315996
+    },
+    {
+      "key": "met_064",
+      "draft": "```python\npen.start(148,166)\npen.weight(1.5)\npen.quad_to((126,100),(134,44))\npen.quad_to((256,20),(382,38))\npen.quad_to((372,68),(350,94))\npen.quad_to((332,120),(328,142))\npen.cubic_to((358,150),(376,158),(382,168))\npen.cubic_to((410,168),(426,180),(420,208))\npen.cubic_to((413,234),(392,246),(378,246))\npen.cubic_to((372,282),(368,316),(360,342))\npen.cubic_to((374,352),(392,360),(392,382))\npen.quad_to((386,430),(388,466))\npen.quad_to((386,486),(330,488))\npen.quad_to((256,495),(128,488))\npen.quad_to((130,420),(146,360))\npen.quad_to((150,350),(150,338))\npen.cubic_to((130,328),(122,282),(126,246))\npen.cubic_to((96,244),(78,226),(84,194))\npen.cubic_to((90,176),(112,168),(132,162))\npen.line_to(148,166)\npen.quad_to((182,204),(205,236))\npen.cubic_to((215,205),(232,196),(255,196))\npen.cubic_to((284,196),(304,212),(310,238))\npen.cubic_to((304,262),(284,282),(255,282))\npen.cubic_to((232,282),(212,262),(205,238))\npen.quad_to((244,224),(256,212))\npen.quad_to((278,236),(264,258))\npen.quad_to((190,220),(189,188))\npen.quad_to((187,262),(188,332))\npen.quad_to((255,342),(326,332))\npen.quad_to((326,260),(324,186))\n```",
+      "edit": "Largest mismatch: the prior outline was too angular/boxy, with crude handled lobes and a cramped rectangular panel; the vase needs a smoother flared rim, narrow neck, broad shoulder, oval medallion and compacted flared foot.\n\n```python\npen.start(162,142,w=1.5)\npen.cubic_to((150,110),(153,62),(139,38),w=1.5)\npen.quad_to((255,24),(374,40),w=1.5)\npen.quad_to((366,57),(338,112),w=1.5)\npen.quad_to((329,138),(352,154),w=1.5)\npen.cubic_to((389,164),(418,176),(421,204),w=1.5)\npen.cubic_to((425,228),(405,244),(378,244),w=1.5)\npen.cubic_to((369,278),(365,310),(362,338),w=1.5)\npen.cubic_to((374,353),(381,392),(381,438),w=1.5)\npen.quad_to((379,473),(338,481),w=1.5)\npen.quad_to((256,490),(164,481),w=1.5)\npen.quad_to((132,470),(144,438),w=1.5)\npen.quad_to((150,382),(144,344),w=1.5)\npen.cubic_to((133,320),(129,278),(126,244),w=1.5)\npen.cubic_to((104,246),(82,232),(83,204),w=1.5)\npen.cubic_to((84,181),(108,166),(134,158),w=1.5)\npen.quad_to((151,151),(162,142),w=1.5)\npen.quad_to((250,164),(342,148),w=1.1)\npen.cubic_to((343,205),(337,272),(326,326),w=1.1)\npen.quad_to((256,333),(188,326),w=1.1)\npen.cubic_to((177,272),(181,214),(184,170),w=1.1)\npen.quad_to((196,202),(209,222),w=1.2)\npen.cubic_to((224,184),(291,182),(305,222),w=1.2)\npen.cubic_to((291,261),(224,259),(209,222),w=1.2)\npen.quad_to((236,204),(244,206),w=1.0)\npen.quad_to((264,207),(266,226),w=1.0)\npen.quad_to((264,250),(244,250),w=1.0)\npen.quad_to((224,250),(221,231),w=1.0)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.4130259659512357,
+      "score": 0.49038411554985656
+    },
+    {
+      "key": "met_085",
+      "draft": "```python\npen.start(86,378,w=1.15)\npen.curve_to([(135,438),(235,462),(345,455)],w=1.15)\npen.curve_to([(390,448),(415,420),(412,372)],w=1.15)\npen.curve_to([(410,352),(400,350),(388,352)],w=1.05)\npen.curve_to([(350,345),(330,330),(335,295)],w=1.05)\npen.curve_to([(340,255),(333,235),(335,205)],w=1.05)\npen.line_to(342,170)\npen.curve_to([(335,155),(318,140),(304,126)],w=1.0)\npen.curve_to([(312,150),(322,158),(330,164)],w=1.0)\npen.line_to(360,128)\npen.curve_to([(360,150),(365,162),(378,172)],w=1.0)\npen.curve_to([(392,180),(405,182),(412,190)],w=1.0)\npen.curve_to([(405,202),(392,208),(378,206)],w=1.0)\npen.curve_to([(365,225),(352,235),(342,250)],w=1.0)\npen.curve_to([(322,262),(300,250),(286,205)],w=1.0)\npen.curve_to([(282,170),(280,150),(276,143)],w=1.0)\npen.curve_to([(262,136),(235,136),(228,150)],w=1.0)\npen.curve_to([(224,178),(224,215),(205,248)],w=1.0)\npen.curve_to([(170,242),(135,245),(118,262)],w=1.1)\npen.curve_to([(108,295),(112,330),(128,348)],w=1.1)\npen.curve_to([(150,362),(185,360),(205,350)],w=1.0)\npen.curve_to([(155,338),(105,350),(92,362)],w=1.05)\npen.curve_to([(86,366),(84,372),(86,378)],w=1.1)\npen.curve_to([(140,362),(210,368),(285,360)],w=0.9)\npen.curve_to([(330,356),(370,360),(408,362)],w=0.9)\npen.loop_to(132,376,9,w=0.6)\npen.loop_to(208,380,8,w=0.6)\npen.loop_to(315,378,9,w=0.6)\npen.loop_to(402,382,7,w=0.6)\npen.loop_to(148,330,5,w=0.55)\npen.loop_to(398,192,3,w=0.55)\n```",
+      "edit": "Largest mismatch was the broken/straight-connector overlay; this version keeps one clean outer silhouette with pointed ears, upright neck, folded legs and oval base.\n\n```python\npen.start(95,356,w=1.6)\npen.curve_to([(130,415),(180,448),(255,456)],w=1.6)\npen.curve_to([(335,462),(398,438),(411,372)],w=1.6)\npen.curve_to([(414,352),(410,346),(398,348)],w=1.4)\npen.curve_to([(385,332),(360,322),(340,326)],w=1.3)\npen.curve_to([(345,285),(350,240),(358,205)],w=1.3)\npen.curve_to([(375,205),(398,200),(408,188)],w=1.3)\npen.curve_to([(405,172),(392,160),(375,156)],w=1.25)\npen.curve_to([(366,143),(360,128),(356,128)],w=1.2)\npen.curve_to([(354,145),(350,155),(346,164)],w=1.1)\npen.curve_to([(335,150),(322,132),(313,126)],w=1.15)\npen.curve_to([(314,148),(318,162),(322,178)],w=1.1)\npen.curve_to([(295,205),(280,230),(268,252)],w=1.25)\npen.curve_to([(225,242),(170,248),(132,268)],w=1.4)\npen.curve_to([(110,292),(112,322),(135,338)],w=1.35)\npen.curve_to([(160,352),(195,352),(220,340)],w=1.2)\npen.curve_to([(170,338),(115,348),(95,356)],w=1.3)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.28926368035052014,
+      "score": 0.30057555167602446
+    }
+  ]
+}

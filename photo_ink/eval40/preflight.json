@@ -1,0 +1,38 @@
+{
+  "run": "photo-native-1797148204",
+  "checkpoint": 40,
+  "steps_planned": 50,
+  "training_app": "https://modal.com/apps/madpanch18/main/ap-EXhK6hqbsSMk1JaJeHBoKw",
+  "seeds": [
+    12121980,
+    12122080,
+    12122180
+  ],
+  "held_out": [
+    "met_003",
+    "met_031",
+    "met_064",
+    "met_085"
+  ],
+  "training_photos": [
+    "met_029",
+    "met_043",
+    "met_007",
+    "met_033",
+    "met_008",
+    "met_037",
+    "met_006",
+    "met_069",
+    "met_090",
+    "met_094"
+  ],
+  "max_completion_length": 6144,
+  "eval_sha256": "d89a312385300fa1b27005c486ea8cf40ae7523dd2333d0b6d454e2d1f0e23bd",
+  "source_sha256": "3d7724c22e89e3d5b15652795c490caff389b46e745ca5992ed53e2f48231c7d",
+  "adapter_sha256": "2dc4075c0c137723055e490ba35325c66138dd2ce0177fbf559b4f0f0b72be32",
+  "recipe_sha256": "f24e5f3c1ab9ffc22a966ce909e34392d6abe456b6cb2769d11adc1b2239f354",
+  "eval_pair_seconds_limit": 4800,
+  "adapter_fingerprint": "a3024ef6e39ca59871eafa8d5c576f5b9c1a1fccf87fd61f3c511427f7e5719a",
+  "model_revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+  "outputs": "photo-native-1797148204-eval40"
+}

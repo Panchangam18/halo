@@ -1,0 +1,48 @@
+{
+  "model": "base",
+  "seed": 12121980,
+  "mean": 0.41976144383529684,
+  "mean_draft": 0.42194828339472124,
+  "examples": [
+    {
+      "key": "met_003",
+      "draft": "```python\npython\npen.start(156,128)\npen.weight(1.5)\npen.cubic_to((92,142),(54,178),(56,232))\npen.cubic_to((58,312),(96,371),(159,398))\npen.cubic_to((225,414),(305,411),(365,379))\npen.cubic_to((414,348),(438,288),(431,214))\npen.cubic_to((426,166),(380,132),(314,126))\npen.weight(0.9)\npen.cubic_to((292,156),(263,166),(234,154))\npen.loop_to(244,152,9,clockwise=True,turns=1.0)\npen.cubic_to((211,144),(187,140),(172,142))\npen.curve_to([(164,136)],(156,128))\n```",
+      "edit": "```python\npython\npen.start(154,133)\npen.weight(1.8)\npen.cubic_to((96,140),(54,174),(52,236))\npen.cubic_to((53,318),(88,369),(159,399))\npen.cubic_to((228,422),(315,416),(378,379))\npen.cubic_to((426,350),(443,286),(437,209))\npen.cubic_to((432,160),(388,129),(322,128))\npen.weight(1.2)\npen.cubic_to((296,145),(277,164),(246,159))\npen.cubic_to((213,164),(188,151),(170,140))\npen.curve_to([(164,134),(154,133)])\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.4973429510341275,
+      "score": 0.5279501883402129
+    },
+    {
+      "key": "met_031",
+      "draft": "```python\npen.start(248,131,w=1.8)\npen.cubic_to((330,126),(392,126),(438,132))\npen.cubic_to((443,150),(438,178),(432,208))\npen.cubic_to((424,228),(410,232),(404,246))\npen.cubic_to((402,278),(402,306),(404,318))\npen.cubic_to((421,322),(430,326),(428,335))\npen.cubic_to((421,352),(412,372),(402,386))\npen.line_to(326,387)\npen.cubic_to((260,379),(180,362),(96,353))\npen.cubic_to((82,348),(80,335),(88,326))\npen.cubic_to((150,313),(205,303),(244,264))\npen.cubic_to((248,226),(244,176),(247,132))\npen.cubic_to((330,139),(380,139),(427,141),w=0.9)\npen.cubic_to((392,158),(335,156),(284,176),w=0.9)\npen.cubic_to((275,210),(330,215),(398,207),w=0.9)\npen.cubic_to((380,252),(372,290),(365,330),w=0.9)\npen.cubic_to((330,333),(250,330),(190,333),w=0.9)\npen.cubic_to((145,337),(110,340),(96,344),w=0.9)\n```",
+      "edit": "Largest mismatch: the upper shaft/heel silhouette was too stiff and the sole/toe transition felt flattened; tightening the toe-to-vamp sweep and the right-ankle spur should match the photo better.\n\n```python\npen.start(247,130,w=1.9)\npen.cubic_to((318,122),(386,122),(438,131),w=1.9)\npen.cubic_to((444,162),(440,206),(431,246),w=1.8)\npen.cubic_to((426,282),(431,300),(429,318),w=1.8)\npen.quad_to((443,323),(426,338),w=1.4)\npen.cubic_to((417,354),(408,373),(398,386),w=1.8)\npen.cubic_to((328,398),(188,379),(96,357),w=1.9)\npen.cubic_to((78,352),(78,337),(94,326),w=1.9)\npen.cubic_to((152,314),(211,301),(247,260),w=1.8)\npen.cubic_to((243,215),(243,168),(247,130),w=1.9)\npen.cubic_to((318,138),(382,137),(429,138),w=0.9)\npen.cubic_to((385,210),(361,246),(334,278),w=0.8)\npen.cubic_to((286,325),(235,337),(170,342),w=0.8)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.3965321677356246,
+      "score": 0.3477510918342057
+    },
+    {
+      "key": "met_064",
+      "draft": "```python\npen.start(172,32,1.35)\npen.curve_to([(220,20),(292,22),(342,34)])\npen.curve_to([(330,52),(322,76),(326,100)])\npen.curve_to([(338,134),(362,152),(382,178)])\npen.curve_to([(380,190),(378,198),(378,205)])\npen.line_to(301,232,1.0)\npen.cubic_to((310,206),(296,172),(256,172),1.0)\npen.cubic_to((214,172),(202,204),(211,232),1.0)\npen.cubic_to((214,268),(231,292),(256,292),1.0)\npen.cubic_to((291,292),(302,262),(301,232),1.0)\npen.line_to(378,205,1.0)\npen.curve_to([(414,176),(436,190),(424,225)])\npen.curve_to([(416,252),(388,250),(372,232)])\npen.curve_to([(372,270),(368,315),(360,352)])\npen.curve_to([(360,395),(360,430),(362,456)])\npen.curve_to([(372,470),(370,486),(350,492)])\npen.curve_to([(290,506),(220,506),(160,490)])\npen.curve_to([(140,480),(150,462),(154,452)])\npen.curve_to([(148,410),(150,380),(156,352)])\npen.curve_to([(150,315),(136,272),(128,235)])\npen.curve_to([(105,245),(80,240),(78,210)])\npen.curve_to([(82,184),(112,176),(137,192)])\npen.curve_to([(150,160),(165,128),(172,96)])\npen.curve_to([(170,70),(168,45),(172,32)])\n```",
+      "edit": "Largest mismatch: the silhouette was too narrow/tube-like and the medallion connector was ragged; this version widens the shoulder/body and makes handles and base cleaner.\n\n```python\npen.start(151,168,1.35)\npen.curve_to([(146,124),(154,86),(138,38)])\npen.curve_to([(210,22),(300,22),(374,34)])\npen.curve_to([(356,58),(348,74),(354,112)])\npen.curve_to([(360,142),(374,158),(388,176)])\npen.curve_to([(418,168),(432,186),(428,214)])\npen.curve_to([(424,238),(404,246),(376,232)])\npen.curve_to([(372,270),(366,312),(360,352)])\npen.curve_to([(364,398),(362,430),(366,452)])\npen.curve_to([(372,470),(360,488),(322,492)])\npen.curve_to([(252,500),(188,500),(154,488)])\npen.curve_to([(126,478),(132,462),(144,452)])\npen.curve_to([(146,416),(146,388),(150,352)])\npen.curve_to([(134,318),(134,274),(138,234)])\npen.curve_to([(112,244),(82,238),(80,210)])\npen.curve_to([(86,184),(112,176),(134,192)])\npen.curve_to([(144,196),(148,184),(151,168)])\npen.curve_to([(174,190),(190,205),(214,224)])\npen.loop_to(256,229,40,1.0)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.42167963037876427,
+      "score": 0.3823760956889174
+    },
+    {
+      "key": "met_085",
+      "draft": "```python\npen.start(405,348,w=1.5)\npen.curve_to([(422,360),(424,392)],w=1.5)\npen.curve_to([(395,414),(300,424)],w=1.6)\npen.curve_to([(190,424),(96,362)],w=1.6)\npen.curve_to([(111,332),(126,284)],w=1.4)\npen.curve_to([(142,256),(205,246)],w=1.4)\npen.curve_to([(224,247),(229,214)],w=1.2)\npen.curve_to([(228,176),(237,148)],w=1.1)\npen.curve_to([(252,138),(278,141)],w=1.1)\npen.curve_to([(287,160),(290,205)],w=1.1)\npen.curve_to([(301,214),(314,195)],w=1.2)\npen.curve_to([(322,176),(331,168)],w=1.3)\npen.line_to(366,132,w=1.2)\npen.curve_to([(356,151),(354,162)],w=1.0)\npen.line_to(306,126,w=1.1)\npen.curve_to([(323,148),(334,157)],w=1.0)\npen.curve_to([(352,158),(367,177)],w=1.1)\npen.line_to(378,193,w=1.1)\npen.curve_to([(365,198),(353,197)],w=1.1)\npen.curve_to([(338,199),(332,222)],w=1.2)\npen.curve_to([(329,265),(326,326)],w=1.4)\npen.curve_to([(340,339),(380,344)],w=1.3)\npen.curve_to([(397,346),(405,348)],w=1.3)\npen.curve_to([(358,328),(326,330)],w=0.9)\npen.curve_to([(338,260),(334,206)],w=0.8)\npen.curve_to([(153,263),(211,257)],w=0.9)\npen.curve_to([(170,296),(285,292)],w=0.8)\npen.curve_to([(133,303),(154,337)],w=0.9)\npen.curve_to([(168,352),(205,350)],w=0.8)\npen.curve_to([(245,144),(274,147)],w=0.8)\npen.curve_to([(360,190),(372,192)],w=0.8)\n```",
+      "edit": "```python\npen.start(128,296,w=1.7)\npen.curve_to([(103,326),(108,366)],w=1.7)\npen.curve_to([(150,408),(252,420)],w=1.7)\npen.curve_to([(350,420),(405,400)],w=1.6)\npen.curve_to([(421,388),(413,350)],w=1.5)\npen.curve_to([(388,332),(344,330)],w=1.2)\npen.curve_to([(352,292),(350,214)],w=1.4)\npen.curve_to([(352,190),(368,182)],w=1.2)\npen.curve_to([(384,179),(388,168)],w=1.1)\npen.curve_to([(378,157),(365,153)],w=1.0)\npen.line_to(357,124,w=1.1)\npen.curve_to([(350,143),(343,149)],w=0.9)\npen.line_to(316,124,w=1.1)\npen.curve_to([(315,151),(307,168)],w=1.0)\npen.curve_to([(295,192),(292,236)],w=1.2)\npen.curve_to([(238,238),(162,244)],w=1.3)\npen.curve_to([(134,252),(132,286)],w=1.2)\npen.curve_to([(139,318),(157,332)],w=1.0)\npen.curve_to([(190,349),(232,343)],w=1.0)\npen.curve_to([(238,328),(232,314)],w=0.8)\npen.curve_to([(274,300),(326,318)],w=0.8)\npen.curve_to([(350,326),(398,338)],w=0.9)\npen.curve_to([(355,262),(352,210)],w=0.8)\npen.curve_to([(175,262),(286,258)],w=0.7)\npen.curve_to([(150,300),(205,304)],w=0.7)\npen.curve_to([(160,380),(385,388)],w=0.7)\n```",
+      "action": "refined",
+      "valid": true,
+      "truncated": false,
+      "draft_score": 0.3722383844303685,
+      "score": 0.4209683994778512
+    }
+  ]
+}

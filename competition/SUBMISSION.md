@@ -23,12 +23,14 @@ Mean contour score of the final drawing on four held-out photographs (met_003, m
 
 | Seed block | Base Mini | Step 40 |
 | --- | ---: | ---: |
-| 12121980 | {{BASE_12121980}} | {{STEP40_12121980}} |
-| 12122080 | {{BASE_12122080}} | {{STEP40_12122080}} |
-| 12122180 | {{BASE_12122180}} | {{STEP40_12122180}} |
-| **Mean (12 episodes)** | **{{BASELINE_MEAN}}** | **{{STEP40_MEAN}}** |
+| 12121980 | 0.4198 | 0.2923 |
+| 12122080 | 0.3752 | 0.3317 |
+| 12122180 | 0.3206 | 0.3998 |
+| **Mean (12 episodes)** | **0.3719** | **0.3413** |
 
-Valid final drawings: base {{BASE_VALID}}/12, step 40 {{STEP40_VALID}}/12. Paired by photo and seed, step 40 won {{WINS}}, lost {{LOSSES}} and tied {{TIES}}.
+Valid final drawings: base 11/12, step 40 11/12. Paired by photo and seed, step 40 won 2, lost 10 and tied 0.
+
+The adapter did not beat base Mini. It scored 0.031 lower on average and was ahead on one seed block of three. Its first drafts scored lower than base's (0.2701 against 0.3618) and the revision turn recovered most of that gap. With 12 episodes per arm this difference is within sampling noise, so the honest reading is no measured improvement. The per-seed reports and the paired summary are in `photo_ink/eval40/`.
 
 An earlier offline-GRPO pilot (30 steps) scored 0.2955 against 0.3794 for base on the same photos and lost 7 of 12 pairs. That result led to training online on fresh samples instead.
 
