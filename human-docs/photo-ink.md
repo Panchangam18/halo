@@ -1,5 +1,7 @@
 # Photo-conditioned continuous ink
 
+> **Offline pilot, kept for the record.** This page describes the earlier 30-update offline GRPO pilot. Its launch and evaluation scripts (`mini.yaml`, `modal_job.py`, `validate.py`, `evaluate.py`, `paired.py`, `export_ink.py`) are not on this branch any more; `git checkout ffaf30f7` restores them, and the commands in the first three sections run from that commit. The sections on sample generation, labels and the reward still apply to the submitted run, which is described in [photo-online.md](photo-online.md).
+
 This private pilot uses the White Circle Halo Competition branch at the commit recorded in the manifest. It uses the published Halo Blackwell 1.3.1 image and one B200 for training. The model is thinkingmachines/Inkling-2-Mini, revision `fcd43a4241eb71e9f56f5f4d4bb125438cc613d9`. Its language attention has rank-16 LoRA adapters. No model or dataset uploads happen in these commands.
 
 ## Reproduce the frozen run
