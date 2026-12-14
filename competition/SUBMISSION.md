@@ -29,7 +29,7 @@ Mean contour score of the final drawing on four held-out photographs (met_003, m
 | **Update 30 (submitted)** | **0.4245** | 0.4208 | 0.4321 | 0.4205 | 12/12 | 8 / 4 |
 | Update 40 (last) | 0.3413 | 0.2923 | 0.3317 | 0.3998 | 11/12 | 2 / 10 |
 
-Update 30 is the only checkpoint above base: +0.053, ahead on all three seed blocks, and valid every time. I picked it after seeing these scores, on the same four photos, so this number is optimistic. The curve goes down, up and down again, the paired difference to base has a standard error of 0.042, and on the 11 pairs where both sides drew something valid the gap is 0.018. The last checkpoint scored below base. I read this as no established improvement, with one checkpoint worth testing on more photos. Reports are in `photo_ink/eval_curve/` and `photo_ink/eval40/`.
+Update 30 is the only checkpoint above base: +0.053, ahead on all three seed blocks, and valid every time. I picked it after seeing these scores, on the same four photos, so this number is optimistic. The curve goes down, up and down again, the paired difference to base has a standard error of 0.0415, and on the 11 pairs where both sides drew something valid the gap is 0.018. The last checkpoint scored below base. I read this as no established improvement, with one checkpoint worth testing on more photos. Reports are in `photo_ink/eval_curve/` and `photo_ink/eval40/`.
 
 An earlier offline-GRPO pilot (30 steps) scored 0.2955 against 0.3794 for base on the same photos and lost 7 of 12 pairs. That result led to training online on fresh samples instead.
 
@@ -45,7 +45,7 @@ for SEED in 12121980 12122080 12122180; do PYTHONPATH="$PWD" python photo_ink/on
 PHOTO_REPLAY="$DATA/trace" PYTHONPATH="$PWD" python photo_ink/native.py "$DATA/native.yaml" --max_steps=1 --output_dir=/tmp/ink-replay
 ```
 
-Live training reruns the whole online run: `modal run --detach photo_ink/online_modal.py --launch --native --original --steps 50 --eval-file "$DATA/eval.parquet"`. It needs a Modal account, the pinned Mini snapshot on a Modal Volume and an Anthropic key for the Sonnet share of the reward. [human-docs/photo-online.md](../human-docs/photo-online.md) has the details.
+Live training reruns the whole online run: `INK_RUN="$DATA" PYTHONPATH="$PWD" modal run --detach photo_ink/online_modal.py --launch --native --original --steps 50 --eval-file "$DATA/eval.parquet"`. It needs a Modal account, the pinned Mini snapshot on a Modal Volume and an Anthropic key for the Sonnet share of the reward. [human-docs/photo-online.md](../human-docs/photo-online.md) has the details.
 
 ## What it builds on
 

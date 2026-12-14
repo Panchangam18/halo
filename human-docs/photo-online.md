@@ -107,7 +107,7 @@ The second command is an optional restart test. Compare the final `step-<number>
 
 ## Evaluate from scratch
 
-From the checkout root in the stock Halo image, run this command for each model and seed. Set `MODEL` to `base` or the adapter directory or Hub ID. Use a distinct output path each time. The evaluator reads the effective `native.yaml` beside the evaluation file. Pass `--recipe` to supply that path explicitly. For a manual-loop bundle, use `--compact` only for the compact condition.
+From the checkout root in the Halo Blackwell 1.3.1 image with opencv-python-headless==4.13.0.92 installed, run this command for each model and seed. Set `MODEL` to `base` or the adapter directory or Hub ID. Use a distinct output path each time. The evaluator reads the effective `native.yaml` beside the evaluation file. Pass `--recipe` to supply that path explicitly. For a manual-loop bundle, use `--compact` only for the compact condition.
 
 ```bash
 PYTHONPATH="$PWD" python photo_ink/online_eval.py --data "$DATA/eval.parquet" --model "$MODEL" --seed "$SEED" --output "$OUTPUT"
