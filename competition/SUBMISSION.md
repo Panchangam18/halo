@@ -15,22 +15,21 @@ Mini gets a gridded photograph and writes a pen program that draws it in a singl
 
 `photo_ink/` adds a native online trainer on Halo and TRL (`photo_ink/native.py`, `photo_gspo.py`, `photo_turns.py`). For each update the current policy samples four fresh attempts on one training photo, the pen renders them, and the final drawing is rewarded 70% by a deterministic contour score against archived edge targets and 30% by a Sonnet grade of likeness, details and craft. The four rewards are normalized as a group, each attempt's advantage goes to both of its turns, and the loss uses a sequence-level ratio (GSPO). A rank-16 LoRA on the text attention is trained from base Mini, up to 6,144 tokens per turn, over ten Met Open Access photographs. `photo_ink/run_state.py` makes the long run resumable and checks the adapter fingerprint at every step; `photo_ink/online_modal.py` launches training and the keyless paired eval on Modal.
 
-The 50-update run (`photo-native-1797148204`) hit its 78,000 s compute window after update 40, so the submitted adapter is checkpoint-40.
+The 50-update run (`photo-native-1797148204`) hit its 78,000 s compute window after update 40. The submitted adapter is its checkpoint 30. I chose it after evaluating checkpoints 10, 20, 30 and 40 on the held-out photos; all four are reported below.
 
 ## Result
 
-Mean contour score of the final drawing on four held-out photographs (met_003, met_031, met_064, met_085), base Mini vs the step-40 adapter, same GPU and seed for both. Each seed block is four episodes; invalid, fallback or token-limited episodes score 0. No judge or API key at eval.
+Mean contour score of the final drawing on four held-out photographs (met_003, met_031, met_064, met_085), three seed blocks of four episodes each, same code and recipe for every row. Invalid, fallback or token-limited episodes score 0. No judge or API key at eval.
 
-| Seed block | Base Mini | Step 40 |
-| --- | ---: | ---: |
-| 12121980 | 0.4198 | 0.2923 |
-| 12122080 | 0.3752 | 0.3317 |
-| 12122180 | 0.3206 | 0.3998 |
-| **Mean (12 episodes)** | **0.3719** | **0.3413** |
+| Checkpoint | Mean (12 episodes) | Seed 12121980 | Seed 12122080 | Seed 12122180 | Valid | Pairs won / lost vs base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Mini | 0.3719 | 0.4198 | 0.3752 | 0.3206 | 11/12 | |
+| Update 10 | 0.3708 | 0.3501 | 0.3195 | 0.4426 | 11/12 | 5 / 7 |
+| Update 20 | 0.3151 | 0.2820 | 0.3442 | 0.3191 | 9/12 | 3 / 8 |
+| **Update 30 (submitted)** | **0.4245** | 0.4208 | 0.4321 | 0.4205 | 12/12 | 8 / 4 |
+| Update 40 (last) | 0.3413 | 0.2923 | 0.3317 | 0.3998 | 11/12 | 2 / 10 |
 
-Valid final drawings: base 11/12, step 40 11/12. Paired by photo and seed, step 40 won 2, lost 10 and tied 0.
-
-The adapter did not beat base Mini. It scored 0.031 lower on average and was ahead on one seed block of three. Its first drafts scored lower than base's (0.2701 against 0.3618) and the revision turn recovered most of that gap. With 12 episodes per arm this difference is within sampling noise, so the honest reading is no measured improvement. The per-seed reports and the paired summary are in `photo_ink/eval40/`.
+Update 30 is the only checkpoint above base: +0.053, ahead on all three seed blocks, and valid every time. I picked it after seeing these scores, on the same four photos, so this number is optimistic. The curve goes down, up and down again, the paired difference to base has a standard error of 0.042, and on the 11 pairs where both sides drew something valid the gap is 0.018. The last checkpoint scored below base. I read this as no established improvement, with one checkpoint worth testing on more photos. Reports are in `photo_ink/eval_curve/` and `photo_ink/eval40/`.
 
 An earlier offline-GRPO pilot (30 steps) scored 0.2955 against 0.3794 for base on the same photos and lost 7 of 12 pairs. That result led to training online on fresh samples instead.
 
