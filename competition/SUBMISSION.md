@@ -4,7 +4,7 @@
 
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini (revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9)
-- Best-use tracks: modal
+- Best-use tracks: modal, lovable (demo page: https://reference-continuous-line-art.lovable.app)
 - Team lead: @Panchangam18
 - Branch of the public fork that holds the final code: `submission` on [Panchangam18/halo](https://github.com/Panchangam18/halo/tree/submission)
 - Writeup: https://huggingface.co/spaces/madpanch/photo-line-art · Adapter: https://huggingface.co/madpanch/inkling-2-mini-photo-line-art · Dataset: https://huggingface.co/datasets/madpanch/photo-line-art-met
